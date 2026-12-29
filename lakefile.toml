@@ -1,0 +1,8 @@
+name = "greedy_steps"
+defaultTargets = ["Greedy", "Bounds"]
+
+[[lean_lib]]
+name = "Greedy"
+
+[[lean_lib]]
+name = "Bounds"
