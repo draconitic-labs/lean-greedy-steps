@@ -57,17 +57,38 @@ $$
 
 This implies $L\le10K$, a contradiction.
 
+## A sufficient condition for visiting every vertex
+
+Let $D_N$ count drops among the first $N$ moves. The excess of drops over rises is $2D_N-N$. If this excess stays below a fixed bound along any unbounded sequence of prefix lengths, **every positive vertex occurs exactly once**. The remaining question is whether the walk satisfies that hypothesis.
+
+Here is a finite estimate. Suppose $L\le N$ and all negative differences of magnitudes 1 through $2L$ occur in the first $N$ moves. Then the visited vertices include every positive integer $h$ with
+
+$$
+h \le D_L - (2D_N-N).
+$$
+
+To prove it, suppose $h$ is still missing. Among the first $N$ sources, keep the sources of all rises and the sources of drops in the first $L$ moves. There are $N-D_N+D_L$ distinct retained vertices. At most $h-1$ are below $h$. Assign each retained vertex $x>h$ the drop of magnitude $x-h$.
+
+* For a rise from $x$, that drop has already occurred. Otherwise the walk could have stepped down to $h$.
+* A source in the first $L$ moves has $x\le 2L-1$ by the height bound. The hypothesis supplies its drop.
+
+These charges are distinct, so $N-D_N+D_L\le h-1+D_N$. This contradicts the displayed bound. To see the infinite criterion, choose a prefix with $D_L$ larger than the desired vertex plus the fixed bound. Such a prefix exists because all negative differences occur. Keep $L$ fixed and take a sufficiently late $N$ in the given subsequence to cover the required differences.
+
+There is also an estimate that uses just the last prefix. We have $D_{6k}\ge k$. Otherwise at least $5k+1$ distinct rises contribute more than $12k^2$ in total length, but the at most $k-1$ drops have length at most $12k$ apiece and the net gain is at most $12k$. Taking $L=6k$ shows that coverage of the first $12k$ negative differences guarantees all positive vertices through $k-(2D_N-N)$ whenever $6k\le N$.
+
+For example, the last row of [the computation](checkpoints.txt) has $N=9{,}999{,}999{,}999$ and $2D_N-N=-3$. Taking $L=2{,}147{,}483{,}647$ from an earlier row gives $D_L=1{,}073{,}741{,}822$. The drop data alone therefore guarantee all positive vertices through $1{,}073{,}741{,}825$. The direct vertex count below goes further.
+
 ## Lean verification
 
-Lean 4.36.0 with the standard library. [Greedy.lean](Greedy.lean) constructs the walk and proves uniqueness, the predecessor argument and the theorem. [Bounds.lean](Bounds.lean) proves the height bound, the finite argument and the recurrence. The displayed factorial estimate is an elementary consequence in the text.
+Lean 4.36.0 with the standard library. [Greedy.lean](Greedy.lean) constructs the walk and proves uniqueness, the predecessor argument and the theorem. [Bounds.lean](Bounds.lean) proves the height bound, the finite argument and the recurrence. The displayed factorial estimate is an elementary consequence in the text. [Vertices.lean](Vertices.lean) proves both counting estimates and the sufficient condition in `Greedy.visits_all_of_balance`.
 
 ~~~sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker --fresh Bounds
+lake env leanchecker --fresh Vertices
 ~~~
 
-The principal statements are `Greedy.negative_exactly_once` and `Greedy.finite_cover`. The axiom check uses only `propext`, `Classical.choice` and `Quot.sound`. Neither proof depends on a search.
+The principal statements are `Greedy.negative_exactly_once` and `Greedy.finite_cover`. The axiom check uses only `propext`, `Classical.choice` and `Quot.sound`. The proofs are independent of the computation below.
 
 ## Finite computation
 

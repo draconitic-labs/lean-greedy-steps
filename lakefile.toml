@@ -1,8 +1,11 @@
 name = "greedy_steps"
-defaultTargets = ["Greedy", "Bounds"]
+defaultTargets = ["Greedy", "Bounds", "Vertices"]
 
 [[lean_lib]]
 name = "Greedy"
 
 [[lean_lib]]
 name = "Bounds"
+
+[[lean_lib]]
+name = "Vertices"
